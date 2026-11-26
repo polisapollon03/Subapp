@@ -24,6 +24,8 @@ npx expo start
 
 Then scan the QR code with the **Expo Go** app on your phone, or press `a` for an Android emulator or `i` for the iOS simulator.
 
+To preview it in a browser instead, run `npx expo start --web`. Reminders don't work on web, and the date is typed as YYYY-MM-DD.
+
 > On Android, local reminders may need a development build (`npx expo run:android`) instead of Expo Go.
 
 ## Checks

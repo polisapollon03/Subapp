@@ -80,7 +80,7 @@ export default function EditSubscriptionScreen() {
       createdAt: existing?.createdAt ?? new Date().toISOString(),
     };
     upsert(sub);
-    router.back();
+    close();
     // Ask for notification permission the first time someone saves a subscription.
     if (isNew && Platform.OS !== 'web') {
       const granted = await requestPermission();
@@ -96,7 +96,7 @@ export default function EditSubscriptionScreen() {
         text: 'Delete',
         style: 'destructive',
         onPress: () => {
-          router.back();
+          close();
           remove(existing.id);
         },
       },
@@ -106,7 +106,13 @@ export default function EditSubscriptionScreen() {
   function toggleArchive() {
     if (!existing) return;
     setStatus(existing.id, existing.status === 'active' ? 'archived' : 'active');
-    router.back();
+    close();
+  }
+
+  // Opened from a link with no screen behind it? Go to the list instead of back.
+  function close() {
+    if (router.canGoBack()) close();
+    else router.replace('/');
   }
 
   const inputStyle = [styles.input, { color: c.text, backgroundColor: c.chip }];
@@ -120,7 +126,7 @@ export default function EditSubscriptionScreen() {
         options={{
           title: isNew ? 'New subscription' : 'Edit subscription',
           headerRight: () => (
-            <Pressable onPress={save} accessibilityRole="button" hitSlop={10}>
+            <Pressable onPress={save} accessibilityRole="button" hitSlop={10} style={{ paddingHorizontal: 8 }}>
               <Text style={{ color: c.primary, fontSize: 17, fontWeight: '600' }}>Save</Text>
             </Pressable>
           ),

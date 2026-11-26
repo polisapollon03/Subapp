@@ -58,9 +58,9 @@ export function DateField({
         placeholder="YYYY-MM-DD"
         placeholderTextColor={c.textMuted}
         style={[styles.value, { color: c.text }]}
-        onEndEditing={(e) => {
-          const v = e.nativeEvent.text.trim();
-          if (/^\d{4}-\d{2}-\d{2}$/.test(v)) onChange(v);
+        onChangeText={(text) => {
+          const v = text.trim();
+          if (/^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(parseISODate(v).getTime())) onChange(v);
         }}
       />
     </View>
